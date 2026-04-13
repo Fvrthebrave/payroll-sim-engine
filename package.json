@@ -3,11 +3,11 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "dev": "ts-node-dev --respawn --transpile-only src/server.ts",
+    "dev": "node init && ts-node-dev --respawn --transpile-only src/server.ts",
     "worker": "ts-node-dev --respawn --transpile-only src/workers/payrollworker.ts",
-    "build": "tsc",
-    "start": "node dist/server.js",
-    "start:worker": "node dist/workers/payrollworker.js",
+    "build": "node init && tsc",
+    "start": "node init && node dist/server.js",
+    "start:worker": "node init && node dist/workers/payrollworker.js",
     "test": "cross-env NODE_ENV=test jest",
     "seed:dev": "ts-node src/db/seed.ts"
   },
@@ -17,7 +17,6 @@
   "description": "",
   "dependencies": {
     "cors": "^2.8.6",
-    "dotenv": "^17.3.1",
     "express": "^5.2.1",
     "ioredis": "^5.10.0",
     "pg": "^8.19.0"
